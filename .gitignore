@@ -27,3 +27,6 @@ backend/*.db-shm
 *.log
 .DS_Store
 Thumbs.db
+
+# Vercel local cache
+.vercel/

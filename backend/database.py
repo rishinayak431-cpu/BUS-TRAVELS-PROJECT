@@ -1,13 +1,19 @@
 import hashlib
 import hmac
 import json
+import os
 import secrets
 import sqlite3
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import List
 
-DB_PATH = Path(__file__).resolve().parent / "bus_booking.db"
+_default_db = (
+    Path("/tmp") / "bus_booking.db"
+    if os.getenv("VERCEL")
+    else Path(__file__).resolve().parent / "bus_booking.db"
+)
+DB_PATH = Path(os.getenv("DATABASE_PATH", str(_default_db)))
 
 
 def hash_password(password: str) -> str:
@@ -53,6 +59,7 @@ def get_seat_labels(total_seats: int = 40) -> List[str]:
 
 
 def get_connection() -> sqlite3.Connection:
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(DB_PATH, timeout=15.0, check_same_thread=False)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON;")
