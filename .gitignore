@@ -1,0 +1,29 @@
+# Frontend dependencies & build
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Backend Python virtual environment & cache
+backend/.venv/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# SQLite database (auto-created and seeded on startup)
+backend/*.db
+backend/*.db-wal
+backend/*.db-shm
+*.sqlite3
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
