@@ -1,4 +1,8 @@
-const API_BASE = import.meta.env.VITE_API_BASE_URL || '/api';
+const DEFAULT_PROD_API = 'https://bus-travels-project.onrender.com/api';
+const API_BASE = (
+  import.meta.env.VITE_API_BASE_URL ||
+  (import.meta.env.DEV ? '/api' : DEFAULT_PROD_API)
+).replace(/\/+$/, '');
 export const AUTH_TOKEN_KEY = 'btb_auth_token';
 
 export function getStoredToken() {
@@ -35,7 +39,9 @@ async function request(path, options = {}) {
     response = await fetch(url, { ...options, headers });
   } catch {
     throw new Error(
-      'Cannot reach the backend API. Make sure FastAPI is running on http://127.0.0.1:8000.'
+      import.meta.env.DEV
+        ? 'Cannot reach the backend API. Make sure FastAPI is running on http://127.0.0.1:8000.'
+        : `Cannot reach the backend API (${API_BASE}). If using Render free tier, wait ~30 seconds for the server to wake up and try again.`
     );
   }
 

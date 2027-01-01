@@ -6,7 +6,7 @@
   "rewrites": [
     {
       "source": "/api/(.*)",
-      "destination": "/api/index.py"
+      "destination": "https://bus-travels-project.onrender.com/api/$1"
     },
     {
       "source": "/((?!api/).*)",

@@ -1,5 +1,18 @@
 # Deploying Online Bus Ticket Booking on Vercel
 
+## Live Deployed URLs
+- **Frontend (Vercel):** `https://bus-travels-project.vercel.app`
+- **Backend (Render):** `https://bus-travels-project.onrender.com`
+- **Backend Health Check:** `https://bus-travels-project.onrender.com/api/health`
+- **Backend Swagger Docs:** `https://bus-travels-project.onrender.com/docs`
+
+These two URLs are already linked in the codebase:
+- `src/api/client.js` uses `https://bus-travels-project.onrender.com/api` in production builds (and local `/api` proxy during `npm run dev`).
+- `vercel.json` rewrites `/api/*` requests to `https://bus-travels-project.onrender.com/api/*`.
+- `backend/main.py` allows `https://bus-travels-project.vercel.app` in default `CORS_ORIGINS`.
+
+> **Also check Render Dashboard → Environment Variables:** if you manually set `CORS_ORIGINS` on Render, make sure it includes `https://bus-travels-project.vercel.app` (no trailing slash).
+
 This project has:
 - **Frontend:** React + Vite + Tailwind CSS (`src/`, builds to `dist/`)
 - **Backend:** FastAPI + SQLite (`backend/`)
